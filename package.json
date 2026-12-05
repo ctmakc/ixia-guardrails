@@ -10,8 +10,9 @@
     "test": "tsx --test packages/guard/test/*.test.ts",
     "smoke": "tsx eval/smoke.ts",
     "eval": "tsx eval/run.ts",
-    "dev": "cd playground && wrangler pages dev public --ai AI",
-    "deploy": "cd playground && wrangler pages deploy public --project-name ixia-guardrails"
+    "dev": "node scripts/build-playground.mjs && cd playground && wrangler pages dev public --ai AI",
+    "deploy": "node scripts/build-playground.mjs && cd playground && wrangler pages deploy public --project-name ixia-guardrails --branch main",
+    "build:playground": "node scripts/build-playground.mjs"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "4.20251014.0",

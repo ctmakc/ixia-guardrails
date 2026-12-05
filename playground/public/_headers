@@ -1,0 +1,24 @@
+/*
+  Cross-Origin-Opener-Policy: same-origin
+
+/app.js
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/styles.css
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/img/*
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000
+
+/llms.txt
+  Content-Type: text/markdown; charset=utf-8
+
+/.well-known/security.txt
+  Content-Type: text/plain; charset=utf-8

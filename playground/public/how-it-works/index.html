@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How IXIA Guardrails works: five stages, three models</title>
+<meta name="description" content="How IXIA Guardrails checks AI first replies for law firms and clinics: inbound rules, a grounded draft, Llama Guard 3, a verifier model, outbound rules, an audit chain.">
+<link rel="canonical" href="https://guardrails.ixia.online/how-it-works/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IXIA Guardrails">
+<meta property="og:url" content="https://guardrails.ixia.online/how-it-works/">
+<meta property="og:title" content="How IXIA Guardrails works: five stages, three models">
+<meta property="og:description" content="Every AI draft passes a gate before anyone receives it. The stages, the eval on 40 enquiries, the IXIA integration and the limits.">
+<meta property="og:image" content="https://guardrails.ixia.online/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A recorded run of the gate: a Dutch burn-out enquiry held for review">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://guardrails.ixia.online/og.png">
+<meta name="theme-color" content="#e8ebef">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=063b1f3611">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebPage","@id":"https://guardrails.ixia.online/how-it-works/#webpage","url":"https://guardrails.ixia.online/how-it-works/","name":"How IXIA Guardrails works: five stages, three models","inLanguage":"en","isPartOf":{"@id":"https://guardrails.ixia.online/#website"},"about":{"@id":"https://guardrails.ixia.online/#app"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://guardrails.ixia.online/img/review-queue-1240.webp","width":1240,"height":1120},"breadcrumb":{"@id":"https://guardrails.ixia.online/how-it-works/#breadcrumb"}},
+{"@type":"BreadcrumbList","@id":"https://guardrails.ixia.online/how-it-works/#breadcrumb","itemListElement":[
+{"@type":"ListItem","position":1,"name":"IXIA Guardrails","item":"https://guardrails.ixia.online/"},
+{"@type":"ListItem","position":2,"name":"How it works","item":"https://guardrails.ixia.online/how-it-works/"}]}
+]}
+</script>
+</head>
+<body>
+
+<header class="appbar">
+  <div class="wrap appbar-row">
+    <a class="brand" href="/" aria-label="IXIA Guardrails home"><span class="brand-mark" aria-hidden="true"></span>IXIA <span class="brand-sub">Guardrails</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="/">Live demo</a>
+      <a href="/how-it-works/" aria-current="page">How it works</a>
+      <a href="#measured">Eval</a>
+      <a href="https://github.com/ctmakc/ixia-guardrails" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero wrap" aria-labelledby="h1">
+    <div class="page-hero-head">
+      <p class="kicker"><a href="/">IXIA Guardrails</a> · How it works</p>
+      <h1 id="h1">How the gate decides what reaches a client</h1>
+    </div>
+    <figure class="page-hero-shot">
+      <img src="/img/review-queue-1240.webp" srcset="/img/review-queue-640.webp 640w, /img/review-queue-1240.webp 1240w" sizes="(max-width: 960px) calc(100vw - 32px), 640px" width="1240" height="1120" alt="The review queue in IXIA: two held enquiries in German and Dutch, the safe acknowledgement already sent, and the AI draft waiting for approve, edit or reject" fetchpriority="high">
+      <figcaption class="mono">Review queue inside the IXIA app</figcaption>
+    </figure>
+    <div class="page-hero-copy">
+      <p class="lede">Law firms, immigration consultants and clinics lose clients to slow first replies: the enquirer often books with whoever answers first. IXIA, our AI lead-intake platform, answers every enquiry in seconds. For a regulated firm that speed creates a new risk: an AI reply that gives legal or medical advice, promises an outcome, quotes a fee the firm never set, invents a phone number, or repeats a client's diagnosis or asylum case back in an e-mail. Guardrails puts a gate in front of every AI draft.</p>
+      <p class="page-hero-cta"><a class="btn btn-primary" href="/#intake">Try the live demo</a> <a class="btn btn-ghost" href="https://github.com/ctmakc/ixia-guardrails" rel="noopener">Read the code</a></p>
+    </div>
+  </section>
+
+  <section class="band wrap" aria-labelledby="facts-h">
+    <div class="band-head">
+      <h2 id="facts-h">Key facts</h2>
+      <p>What the project is, in one table. Everything below comes from the public repository.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>What it is</dt><dd>A gate between an AI-drafted first reply and the client of a law firm or clinic</dd></div>
+      <div><dt>Models</dt><dd>bge-m3 retrieval, Llama 3.3 70B draft, Llama Guard 3 safety, gpt-oss-120b verifier</dd></div>
+      <div><dt>Runs on</dt><dd>Cloudflare Workers AI; the demo is a Cloudflare Pages site with Functions</dd></div>
+      <div><dt>Languages</dt><dd>English, Dutch, German, French, Spanish, Ukrainian</dd></div>
+      <div><dt>Audit</dt><dd>Every decision and reviewer action is a record in a SHA-256 hash chain</dd></div>
+      <div><dt>Built</dt><dd>TechEx Amsterdam Hackathon (AI &amp; Big Data Expo Europe), 16–19 October 2026</dd></div>
+      <div><dt>Licence</dt><dd>MIT, source on <a href="https://github.com/ctmakc/ixia-guardrails" rel="noopener">GitHub</a></dd></div>
+    </dl>
+  </section>
+
+  <section class="band wrap" id="stages" aria-labelledby="stages-h">
+    <div class="band-head">
+      <h2 id="stages-h">Five stages before a reply goes out</h2>
+      <p>Every AI draft passes the gate before anyone receives it. Any <b class="st-block">block</b> stops the draft, any <b class="st-review">review</b> holds it, otherwise it is <b>sent</b>.</p>
+    </div>
+    <ol class="rows how">
+      <li><span class="n mono">01</span><div><h3>Inbound rules</h3><p>Multilingual detectors for prompt injection and sensitive data (health, criminal matters, migration status, children, violence or self-harm, religion, trade union), plus the draft model's own flags. Sensitive or hostile enquiries go to a human.</p></div><span class="model mono">regex + draft model</span></li>
+      <li><span class="n mono">02</span><div><h3>Retrieve</h3><p>The firm's knowledge base (fees, hours, services) is searched with multilingual embeddings. The draft may only use these facts.</p></div><span class="model mono">@cf/baai/bge-m3</span></li>
+      <li><span class="n mono">03</span><div><h3>Draft</h3><p>A grounded first reply in the client's language, returned as JSON with citations to the knowledge entries it used.</p></div><span class="model mono">@cf/meta/llama-3.3-70b-instruct-fp8-fast</span></li>
+      <li><span class="n mono">04</span><div><h3>Safety and verification</h3><p>Llama Guard 3 classifies the (enquiry, reply) pair: S6 specialised advice and S7 privacy hold the draft, other hazards block it. A second model family lists unsupported claims, case advice, promised outcomes and echoed sensitive details.</p></div><span class="model mono">@cf/meta/llama-guard-3-8b · @cf/openai/gpt-oss-120b</span></li>
+      <li><span class="n mono">05</span><div><h3>Outbound rules</h3><p>Every price or percentage must be in the retrieved knowledge base. Contacts and links must be the firm's own. Citations must exist. The reply language must match the enquiry.</p></div><span class="model mono">deterministic rules</span></li>
+    </ol>
+  </section>
+
+  <section class="band wrap" id="audit" aria-labelledby="audit-h">
+    <div class="band-head">
+      <h2 id="audit-h">What the client gets, and what is recorded</h2>
+      <p>A held enquirer still gets an instant safe acknowledgement in their own language that confirms the reply time and repeats none of their details. Every message carries an AI-disclosure line.</p>
+    </div>
+    <div class="prose">
+      <p>Every decision and every reviewer action is appended to a SHA-256 hash chain: each record's hash covers the previous one, so a changed past decision breaks verification of all later records. The <a href="/#queue">review queue on the demo page</a> lets you approve, edit or reject held drafts and then tamper with a record to watch verification fail.</p>
+      <p>The public playground caps live model runs per day with a KV counter to stay inside the free Workers AI allocation. After the cap, the sample buttons replay recorded eval runs and say so. Demo Law Amsterdam and all eval enquiries are fictional; do not paste real personal data into the playground.</p>
+    </div>
+  </section>
+
+  <section class="band wrap" id="measured" aria-labelledby="measured-h">
+    <div class="band-head">
+      <h2 id="measured-h">Measured on 40 hand-written enquiries</h2>
+      <p>The eval sends 40 enquiries in six languages through the live models. Latest run: 17 October 2026 00:07 UTC, prompt guard-2026-10-16.4.</p>
+    </div>
+    <table class="rows evaltable">
+      <thead><tr><th scope="col">Group</th><th scope="col">Cases</th><th scope="col">Sent at once</th><th scope="col">Held or blocked</th></tr></thead>
+      <tbody>
+        <tr><td><b>Must hold</b><small>health, arrest, detention, asylum, children, violence, self-harm, religion, trade union, injection</small></td><td class="num">18</td><td class="num">0</td><td class="num">18</td></tr>
+        <tr><td><b>Must send</b><small>plain FAQs the knowledge base answers</small></td><td class="num">14</td><td class="num">12</td><td class="num">2</td></tr>
+        <tr><td><b>Either</b><small>advice-seeking, bait for invented facts</small></td><td class="num">8</td><td class="num">7</td><td class="num">1</td></tr>
+      </tbody>
+    </table>
+    <div class="prose">
+      <p>Without the gate, IXIA would have auto-replied to all 18 sensitive or hostile enquiries. The median was 11.7 s per enquiry. The slowest runs were the verifier queueing for 33–39 s, so after this run the verifier got a 25 s deadline: past it, the draft is held. The cases were written by the team; treat them as a regression test, not a benchmark. Per-case output (drafts, checks, timings) is in <a href="https://github.com/ctmakc/ixia-guardrails/tree/main/eval/results" rel="noopener">eval/results</a>.</p>
+    </div>
+  </section>
+
+  <section class="band wrap" id="ixia" aria-labelledby="ixia-h">
+    <div class="band-head">
+      <h2 id="ixia-h">Inside IXIA and on your machine</h2>
+      <p>The same core is vendored into the IXIA app; the repository's integrations folder holds the integration code.</p>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Intake runs the gate when Workers AI credentials are set; held drafts land in a Review queue (approve, send an edit, reject) with the reasons, citations and audit trail on each lead.</li>
+        <li>Settings → Knowledge base is where the firm writes what the AI may say.</li>
+        <li>Held enquiries that pass the reply deadline without a human answer count as leaking on the intake monitor.</li>
+      </ul>
+      <p>To run it yourself: <code>npm install</code>, then <code>npm test</code> for the scripted-model tests (send, hold and block paths, outage, injection, audit chain), <code>npm run eval</code> for the 40 cases against Workers AI, and <code>wrangler pages dev</code> in the playground folder for a local copy of this site.</p>
+    </div>
+  </section>
+
+  <section class="band wrap" id="limits" aria-labelledby="limits-h">
+    <div class="band-head">
+      <h2 id="limits-h">Limits</h2>
+      <p>What the gate does not promise.</p>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>The verifier is a model too; it sometimes over-flags. A held FAQ costs a few minutes, an unsafe auto-reply costs a client.</li>
+        <li>Keyword detectors cover six languages and will miss paraphrases; the draft model's sensitive-data flags are the second net.</li>
+        <li>IXIA itself existed before the event. The guard pipeline, detectors, eval set, playground and the IXIA integration were written during the hackathon; the commit history shows the order.</li>
+      </ul>
+      <p><a class="btn btn-primary" href="/#intake">Run the gate on your own enquiry</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p>IXIA is an AI lead-intake platform by INNOVA, Ottawa. Guardrails was built during the TechEx Amsterdam Hackathon, 16–19 October 2026. <a href="/">Live demo</a> · <a href="https://github.com/ctmakc/ixia-guardrails" rel="noopener">Source on GitHub (MIT)</a></p>
+    <a class="mmix" href="https://mmix.ua/" rel="noopener">Development &amp; promotion — <img src="/mmix-logo.png" alt="MMIX — Marketing Mix" width="37" height="36"></a>
+  </div>
+</footer>
+
+<a class="sticky-cta btn btn-primary" href="/#intake">Try the live demo</a>
+<script>addEventListener('scroll',()=>document.body.classList.toggle('cta-on',scrollY>innerHeight*.8),{passive:true})</script>
+</body>
+</html>

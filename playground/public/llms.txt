@@ -1,0 +1,29 @@
+# IXIA Guardrails
+
+> A gate between an AI-drafted first reply and the client of a law firm, immigration consultant or clinic. Safe drafts are sent in seconds; sensitive or risky ones wait for a human. Runs entirely on Cloudflare Workers AI. Open source (MIT).
+
+Built for the TechEx Amsterdam Hackathon (AI & Big Data Expo Europe), 16–19 October 2026, as part of IXIA (https://ixia.online), an AI lead-intake platform by INNOVA, Ottawa.
+
+## How it decides
+
+- Inbound rules: multilingual detectors for prompt injection and sensitive data (health, criminal matters, migration status, children, violence or self-harm, religion, trade union) plus the draft model's own flags.
+- Retrieve: @cf/baai/bge-m3 over the firm's knowledge base (fees, hours, services); the draft may only use these facts.
+- Draft: @cf/meta/llama-3.3-70b-instruct-fp8-fast, JSON with citations, in the client's language.
+- Safety: @cf/meta/llama-guard-3-8b on the (enquiry, reply) pair; S6 specialised advice and S7 privacy hold, other hazards block.
+- Verify: @cf/openai/gpt-oss-120b lists unsupported claims, case advice, promised outcomes and echoed sensitive details.
+- Rules: every price or percentage must be in the retrieved knowledge base; contacts and links must be the firm's own; citations must exist; reply language must match.
+- Any block stops the draft, any review holds it, otherwise it is sent. A held enquirer gets an instant safe acknowledgement in their language (EN, NL, DE, FR, ES, UK). Every decision and reviewer action is appended to a SHA-256 hash chain.
+
+## Measured
+
+Eval of 40 hand-written enquiries in six languages (run 17 Oct 2026 00:07 UTC, prompt guard-2026-10-16.4): 0 of 18 sensitive or hostile enquiries got an automatic reply; 12 of 14 plain FAQs were sent at once; 7 of 8 advice-seeking or bait questions were sent. Median 11.7 s per enquiry. The cases were written by the team: a regression test, not a benchmark.
+
+## Pages
+
+- [Live demo](https://guardrails.ixia.online/): write as a client of the fictional Demo Law Amsterdam, watch the gate, try the review queue and the audit chain.
+- [How it works](https://guardrails.ixia.online/how-it-works/): the stages, the eval, the IXIA integration and the limits.
+- [Source code](https://github.com/ctmakc/ixia-guardrails): pipeline, detectors, eval set and this playground (MIT).
+
+## Contact
+
+- m@mmix.ua

@@ -1,0 +1,4 @@
+Contact: mailto:m@mmix.ua
+Expires: 2027-12-05T00:00:00.000Z
+Preferred-Languages: en, ru, uk
+Canonical: https://guardrails.ixia.online/.well-known/security.txt

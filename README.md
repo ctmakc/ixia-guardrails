@@ -81,7 +81,7 @@ free Workers AI allocation; after the cap the sample buttons replay recorded eva
 packages/guard/src   pipeline, detectors, prompts, retrieval, audit chain, Workers AI adapters
 packages/guard/test  node:test suite with a scripted model client
 eval/                cases.jsonl, runner, results
-playground/          Cloudflare Pages site + Functions (/api/triage, /api/audit)
+playground/          Cloudflare Pages site + Functions (/api/triage, /api/audit); edit src/, `npm run build:playground` writes public/
 integrations/ixia/   how IXIA uses it (review queue page, server helpers, schema/actions diff)
 ```
 
