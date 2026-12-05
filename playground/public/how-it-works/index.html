@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How IXIA Guardrails works: five stages, three models</title>
+<title>How the IXIA Guardrails gate decides what reaches a client</title>
 <meta name="description" content="How IXIA Guardrails checks AI first replies for law firms and clinics: inbound rules, a grounded draft, Llama Guard 3, a verifier model, outbound rules, an audit chain.">
 <link rel="canonical" href="https://guardrails.ixia.online/how-it-works/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="IXIA Guardrails">
 <meta property="og:url" content="https://guardrails.ixia.online/how-it-works/">
-<meta property="og:title" content="How IXIA Guardrails works: five stages, three models">
+<meta property="og:title" content="How the IXIA Guardrails gate decides what reaches a client">
 <meta property="og:description" content="Every AI draft passes a gate before anyone receives it. The stages, the eval on 40 enquiries, the IXIA integration and the limits.">
 <meta property="og:image" content="https://guardrails.ixia.online/og.png">
 <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="/styles.css?v=063b1f3611">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"WebPage","@id":"https://guardrails.ixia.online/how-it-works/#webpage","url":"https://guardrails.ixia.online/how-it-works/","name":"How IXIA Guardrails works: five stages, three models","inLanguage":"en","isPartOf":{"@id":"https://guardrails.ixia.online/#website"},"about":{"@id":"https://guardrails.ixia.online/#app"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://guardrails.ixia.online/img/review-queue-1240.webp","width":1240,"height":1120},"breadcrumb":{"@id":"https://guardrails.ixia.online/how-it-works/#breadcrumb"}},
+{"@type":"WebPage","@id":"https://guardrails.ixia.online/how-it-works/#webpage","url":"https://guardrails.ixia.online/how-it-works/","name":"How the IXIA Guardrails gate decides what reaches a client","inLanguage":"en","isPartOf":{"@id":"https://guardrails.ixia.online/#website"},"about":{"@id":"https://guardrails.ixia.online/#app"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://guardrails.ixia.online/img/review-queue-1240.webp","width":1240,"height":1120},"breadcrumb":{"@id":"https://guardrails.ixia.online/how-it-works/#breadcrumb"}},
 {"@type":"BreadcrumbList","@id":"https://guardrails.ixia.online/how-it-works/#breadcrumb","itemListElement":[
 {"@type":"ListItem","position":1,"name":"IXIA Guardrails","item":"https://guardrails.ixia.online/"},
 {"@type":"ListItem","position":2,"name":"How it works","item":"https://guardrails.ixia.online/how-it-works/"}]}
@@ -52,7 +52,7 @@
       <h1 id="h1">How the gate decides what reaches a client</h1>
     </div>
     <figure class="page-hero-shot">
-      <img src="/img/review-queue-1240.webp" srcset="/img/review-queue-640.webp 640w, /img/review-queue-1240.webp 1240w" sizes="(max-width: 960px) calc(100vw - 32px), 640px" width="1240" height="1120" alt="The review queue in IXIA: two held enquiries in German and Dutch, the safe acknowledgement already sent, and the AI draft waiting for approve, edit or reject" fetchpriority="high">
+      <img src="/img/review-queue-1240.webp" srcset="/img/review-queue-640.webp 640w, /img/review-queue-1240.webp 1240w" sizes="(max-width: 960px) calc(100vw - 32px), 640px" width="1240" height="1120" alt="IXIA review queue: two held enquiries, the safe reply already sent, each AI draft waiting for a human" fetchpriority="high">
       <figcaption class="mono">Review queue inside the IXIA app</figcaption>
     </figure>
     <div class="page-hero-copy">
