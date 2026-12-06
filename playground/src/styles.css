@@ -239,3 +239,12 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); box-sh
 }
 .notfound { padding-block: clamp(56px, 10vw, 140px); }
 .notfound h1 { font-weight: 800; font-size: clamp(2.2rem, 1.3rem + 2.8vw, 3.4rem); margin: 18px 0 20px; }
+
+/* polish-1206 (sites-eyes-qa-1205, owner 06.12 "polish the UI"): mono labels, kickers, table heads and form captions
+   keep their font, lose caps and wide tracking; phones: sections and the review queue tighter */
+.mono-label, .kicker, .evaltable th, label, .stage-group, .facts dt, .tag { letter-spacing: 0; text-transform: none; }
+@media (max-width: 620px) {
+  .band { padding-block: 36px; }
+  .band-head { margin-bottom: 20px; }
+  .hero, .page-hero { padding-block: 24px 32px; }
+}
