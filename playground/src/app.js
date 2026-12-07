@@ -173,7 +173,7 @@ function renderQueue() {
   const q = store.get('ixg.queue', []);
   $('#q-count').textContent = q.length;
   const ul = $('#queue-list'); ul.innerHTML = '';
-  if (!q.length) { ul.innerHTML = '<li class="empty">Nothing waiting. Try the burn-out or asylum sample above.</li>'; return; }
+  if (!q.length) { ul.innerHTML = '<li class="empty">Nothing waiting yet. Run the burn-out or asylum sample above and it lands here.</li>'; return; }
   for (const it of q) {
     const li = document.createElement('li'); li.className = 'q-item';
     li.innerHTML = `<div class="q-top"><b></b><span class="pill ${it.decision === 'block' ? 'pill-block' : 'pill-hold'}">${it.decision === 'block' ? 'blocked' : 'held'} · ${it.flags.map((f) => f.replace(/_/g, ' ')).join(', ')}</span></div>

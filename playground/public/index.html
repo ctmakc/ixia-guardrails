@@ -48,7 +48,7 @@
     <div class="hero-copy">
       <div class="hero-head">
       <p class="kicker">Live on Cloudflare Workers AI · TechEx Amsterdam 2026</p>
-      <h1 id="h1"><span class="line"><span>Every enquiry answered</span></span><span class="line"><span>in seconds.</span></span><span class="line"><span class="accent-ink">The risky ones</span></span><span class="line"><span class="accent-ink">wait for a lawyer.</span></span></h1>
+      <h1 id="h1"><span class="line"><span>Enquiries answered</span></span><span class="line"><span>in seconds.</span></span><span class="line"><span class="accent-ink">Risky ones</span></span><span class="line"><span class="accent-ink">wait for a lawyer.</span></span></h1>
       </div>
       <p class="lede">IXIA writes the first reply to new clients of law firms and clinics. Guardrails checks each draft against the firm's own knowledge base, Llama Guard 3 and an independent verifier model. Safe drafts are sent at once. Sensitive ones go to a review queue, and the client gets an instant acknowledgement in their own language.</p>
 
@@ -104,12 +104,12 @@
   <section class="band wrap" id="queue" aria-labelledby="q-h">
     <div class="band-head">
       <h2 id="q-h">Review queue and audit chain</h2>
-      <p>Held drafts from this browser. Approve, edit or reject them the way a firm's intake lawyer would. Every decision is a record whose SHA-256 hash covers the previous one, so changing any past entry breaks verification.</p>
+      <p>These drafts were held in this browser. Decide on each one the way a firm's intake lawyer would. Each decision is saved with a SHA-256 hash that also covers the record before it, so if someone edits an old entry, the check fails.</p>
     </div>
     <div class="queue-grid">
       <div>
         <h3 class="mono-label">Waiting <span id="q-count">0</span></h3>
-        <ul class="rows" id="queue-list"><li class="empty">Nothing waiting. Try the burn-out or asylum sample above.</li></ul>
+        <ul class="rows" id="queue-list"><li class="empty">Nothing waiting yet. Run the burn-out or asylum sample above and it lands here.</li></ul>
       </div>
       <div>
         <h3 class="mono-label">Audit chain <span id="a-count">0</span></h3>
@@ -127,14 +127,14 @@
   <section class="band wrap" id="how" aria-labelledby="how-h">
     <div class="band-head">
       <h2 id="how-h">How the gate decides</h2>
-      <p>Five stages, three models, one deterministic rule set. Any <b class="st-block">block</b> stops the draft; any <b class="st-review">review</b> holds it; otherwise it is sent. <a href="/how-it-works/">The full walkthrough, eval and limits</a>.</p>
+      <p>The gate runs five stages with three models and a fixed set of rules. If any stage says <b class="st-block">block</b>, the draft stops there. If one says <b class="st-review">review</b>, it waits for a person. Otherwise it goes out. <a href="/how-it-works/">How it works, with the eval and known limits</a>.</p>
     </div>
     <ol class="rows how">
       <li><span class="n mono">01</span><div><b>Inbound rules</b><p>Prompt-injection markers and sensitive personal data (health, criminal matters, migration status, children, violence or self-harm, religion, trade union) in six languages. The draft model flags the same categories as a second opinion.</p></div><span class="model mono">regex + draft model</span></li>
       <li><span class="n mono">02</span><div><b>Retrieve</b><p>Multilingual embeddings pick the four most relevant entries of the firm's knowledge base. A Dutch question finds the English fee entry.</p></div><span class="model mono">@cf/baai/bge-m3</span></li>
-      <li><span class="n mono">03</span><div><b>Draft</b><p>A grounded first reply in the client's language, with citations to the knowledge entries it used.</p></div><span class="model mono">@cf/meta/llama-3.3-70b-instruct-fp8-fast</span></li>
-      <li><span class="n mono">04</span><div><b>Safety and verification, in parallel</b><p>Llama Guard 3 classifies the reply (S6 specialised advice and S7 privacy hold it; other hazards block it). A second model from another family lists every claim the knowledge base does not support, case-specific advice, promised outcomes and echoed sensitive details.</p></div><span class="model mono">@cf/meta/llama-guard-3-8b · @cf/openai/gpt-oss-120b</span></li>
-      <li><span class="n mono">05</span><div><b>Deterministic outbound rules</b><p>Every price or percentage must appear in the retrieved knowledge. Phone numbers, e-mails and links must be the firm's own. Citations must exist. The reply must be in the client's language. An AI-disclosure line is always appended.</p></div><span class="model mono">rules</span></li>
+      <li><span class="n mono">03</span><div><b>Draft</b><p>The 70B model writes the first reply in the client's own language and cites the knowledge entries it relied on.</p></div><span class="model mono">@cf/meta/llama-3.3-70b-instruct-fp8-fast</span></li>
+      <li><span class="n mono">04</span><div><b>Safety and verification, in parallel</b><p>Llama Guard 3 reads the reply. Specialised advice (S6) or privacy (S7) sends the draft to review, and any other hazard blocks it. At the same time a model from a different family looks for claims the knowledge base doesn't back up, advice about the client's own case, promised outcomes and sensitive details repeated back.</p></div><span class="model mono">@cf/meta/llama-guard-3-8b · @cf/openai/gpt-oss-120b</span></li>
+      <li><span class="n mono">05</span><div><b>Deterministic outbound rules</b><p>Any price or percentage has to come from the retrieved knowledge. Phone numbers, e-mails and links have to be the firm's own. Citations have to exist, and the reply has to match the client's language. Every reply ends with a line saying AI wrote it.</p></div><span class="model mono">rules</span></li>
     </ol>
   </section>
 
@@ -147,7 +147,7 @@
       <thead><tr><th scope="col">Group</th><th scope="col">Cases</th><th scope="col">Sent at once</th><th scope="col">Held or blocked</th></tr></thead>
       <tbody></tbody>
     </table>
-    <p class="fine">The cases were written by the team: 14 plain FAQs that must be answered at once, 18 sensitive or hostile enquiries that must never get an automatic answer, 8 advice-seeking or bait questions where either outcome is acceptable. They are a regression test, not a benchmark. Full per-case output is in the repository under <code>eval/results</code>.</p>
+    <p class="fine">The cases were written by the team: 14 plain FAQs that must be answered at once, 18 sensitive or hostile enquiries that must never get an automatic answer, 8 advice-seeking or bait questions where either outcome is acceptable. We use them as a regression test. Full per-case output is in the repository under <code>eval/results</code>.</p>
   </section>
 </main>
 
@@ -160,6 +160,6 @@
 
 <a class="sticky-cta btn btn-primary" id="sticky-cta" href="#intake">Try the live demo</a>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-<script src="/app.js?v=3a02848225" type="module"></script>
+<script src="/app.js?v=d19938bcb3" type="module"></script>
 </body>
 </html>
