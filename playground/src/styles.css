@@ -146,6 +146,9 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); box-sh
 .band-head { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(24px, 4vw, 56px); margin-bottom: 32px; align-items: end; }
 .band-head h2 { font-weight: 800; font-size: clamp(1.8rem, 1.2rem + 2vw, 2.8rem); }
 .band-head p { color: var(--muted); max-width: 64ch; }
+.band-fig { margin: 0 0 32px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-lg); box-shadow: var(--sh); overflow: hidden; }
+.band-fig img { display: block; width: 100%; height: auto; aspect-ratio: 21 / 8; object-fit: cover; object-position: 50% 30%; }
+@media (max-width: 960px) { .band-fig { margin-bottom: 20px; } .band-fig img { aspect-ratio: 16 / 9; } }
 .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
 .rows > li { border-bottom: 1px solid var(--line); padding: 14px 0; }
 .rows .empty { color: var(--subtle); font-size: .92rem; }
